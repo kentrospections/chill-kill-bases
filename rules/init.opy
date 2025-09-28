@@ -42,6 +42,8 @@ rule "— Populate global variables":
     mod_usernames = [f"{hostPlayer}"]
 
     uno_timer_duration = createWorkshopSetting(int[10:60], "game preferences", "UNO timer duration", 30)
+    uno_operation_queue = []
+    uno_player_queue = []
 
     extended_color_data = [
         Color.WHITE,

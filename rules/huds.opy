@@ -1201,7 +1201,7 @@ def UpdateUnoHUD():
                 (uno_players.index(eventPlayer) - uno_player_index)
                 * uno_direction
             ) % len(uno_players)
-        ) != 1 else "Your turn next"
+        ) > 1 else "Your turn next"
     )
     eventPlayer.uno_hud[UnoHUD.CURRENT_CARD] = "{} {} ({})".format(
         [
@@ -1220,11 +1220,11 @@ def UpdateUnoHUD():
         eventPlayer.uno_selected_card + 1,
         len(eventPlayer.uno_hand)
     )
-    eventPlayer.uno_hud[UnoHUD.CURRENT_CARD_COLOR] = extended_color_data[
+    eventPlayer.uno_hud[UnoHUD.CURRENT_CARD_COLOR] = (
         eventPlayer.uno_hand[eventPlayer.uno_selected_card][UnoCard.COLOR]
         if eventPlayer.uno_hand[eventPlayer.uno_selected_card][UnoCard.COLOR]
         else ExtendedColor.RAINBOW
-    ]
+    )
     eventPlayer.uno_hud[UnoHUD.DETAILS] = ""
     eventPlayer.uno_hud[UnoHUD.PLAY] = uno_players.index(eventPlayer) == uno_player_index
     eventPlayer.uno_hud[UnoHUD.DRAW] = uno_players.index(eventPlayer) == uno_player_index and uno_pending_draw > 0

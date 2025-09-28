@@ -33,6 +33,7 @@ globalvar rainbow_red
 globalvar rainbow_green
 globalvar rainbow_blue
 # UNO
+globalvar uno_operation_queue
 globalvar unoHasStarted
 globalvar unoIsBusy
 globalvar unoChallengeIsSuccessful

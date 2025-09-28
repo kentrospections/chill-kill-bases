@@ -286,12 +286,12 @@ def InteractWithPreferences():
     switch dynamic_preferences_index(eventPlayer):
         case Preference.PLAY_UNO:
             if eventPlayer in uno_leavers:
-                iconMessage(eventPlayer, Icon.WARNING, "You left this game. You may join the next one.")
+                iconMessage(eventPlayer, iconString(Icon.WARNING), "You left this game. You may join the next one.")
             else:
                 waitUntil(not unoIsBusy, 1)
                 uno_player_queue.append(eventPlayer)
                 eventPlayer.isPlayingUno = true
-                iconMessage(eventPlayer, Icon.CHECKMARK, "Joined UNO")
+                iconMessage(eventPlayer, iconString(Icon.CHECKMARK), "Joined UNO")
             break
         case Preference.SWITCH_HERO:
             eventPlayer.startForcingHero(getAllHeroes()[eventPlayer.preferences[Preference.SWITCH_HERO]])

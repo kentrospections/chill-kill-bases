@@ -1,7 +1,6 @@
 #!mainFile "../main.opy"
 
 subroutine ActivateFriendlyBase
-subroutine ActivateOwnBase
 subroutine BackupPlayer
 subroutine BaseCreationCamera
 subroutine Confine
@@ -23,15 +22,14 @@ subroutine RearSpectatorCamera
 subroutine RemoveBase
 subroutine Repel
 subroutine ReturnImmediately
-subroutine UnoBeginDiscardPile
-subroutine UnoStartTurn
-subroutine UnoStartGame
-subroutine UnoDrawChallenged
 subroutine StaticTopDownCamera
 subroutine StopCamera
-subroutine SwitchSpectatedPlayer
 subroutine TopDownCamera
 subroutine Tutorial
+subroutine UnoDrawCaught
+subroutine UnoFixPlayerState
+subroutine UnoReshuffle
+subroutine UnoStartTurn
 subroutine UpdateAbilities
 subroutine UpdateAFKTimer
 subroutine UpdateAmmo
@@ -54,6 +52,3 @@ subroutine UpdatePreferencesHUD
 subroutine UpdateProjectiles
 subroutine UpdateRider
 subroutine UpdateSizeNoclip
-subroutine UnoDrawCaught
-subroutine UnoReshuffle
-subroutine UnoFixPlayerState
