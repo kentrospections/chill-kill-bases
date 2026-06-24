@@ -113,7 +113,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_SETTING],
-        updateEveryFrame(orb_vector(1, 0.3)),
+        updateEveryFrame(orb_vector(1 + menuSlideX(), 0.3 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -124,7 +124,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.PREVIOUS_SETTING],
-        updateEveryFrame(orb_vector(1, 0.15)),
+        updateEveryFrame(orb_vector(1 + menuSlideX(), 0.15 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -135,7 +135,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
         localPlayer.settings_hud[SettingsHUD.CURRENT_SETTING],
-        updateEveryFrame(orb_vector(1, 0)),
+        updateEveryFrame(orb_vector(1 + menuSlideX(), 0 + menuSlideY())),
         2,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -146,7 +146,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.NEXT_SETTING],
-        updateEveryFrame(orb_vector(1, -0.15)),
+        updateEveryFrame(orb_vector(1 + menuSlideX(), -0.15 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -157,7 +157,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_NEXT_SETTING],
-        updateEveryFrame(orb_vector(1, -0.3)),
+        updateEveryFrame(orb_vector(1 + menuSlideX(), -0.3 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -231,7 +231,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_OPTION],
-        updateEveryFrame(orb_vector(-1, 0.3)),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0.3 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -242,7 +242,7 @@ rule "— Draw settings HUDs":
     createInWorldText(  
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.PREVIOUS_OPTION],
-        updateEveryFrame(orb_vector(-1, 0.15)),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0.15 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -251,9 +251,9 @@ rule "— Draw settings HUDs":
     )
     # Current option
     createInWorldText(
-        localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
+        localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
         localPlayer.settings_hud[SettingsHUD.CURRENT_OPTION],
-        updateEveryFrame(orb_vector(-1, 0)),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0 + menuSlideY())),
         2,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR,
@@ -269,19 +269,19 @@ rule "— Draw settings HUDs":
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         f"{buttonToString(Button.RELOAD)} • Reset"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.MULTIPLE_CHOICE
-        else f"{buttonToString(Button.ULTIMATE)} • Random  |  {buttonToString(Button.RELOAD)} • Reset"
+        else f"{buttonToString(Button.INTERACT)} • Random  |  {buttonToString(Button.RELOAD)} • Reset"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.COLOR_PICKER
-        else f"{buttonToString(Button.INTERACT)} • Interact"
+        else f"Hold {buttonToString(Button.INTERACT)} • Interact"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.INTERACT_MULTIPLE_CHOICE
-        else f"{buttonToString(Button.ULTIMATE)} • Random  |  {buttonToString(Button.INTERACT)} • Interact"
+        else f"Hold {buttonToString(Button.INTERACT)} • Interact  |  {buttonToString(Button.RELOAD)} • Random"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.INTERACT_MULTIPLE_CHOICE_RANDOM
-        else f"{buttonToString(Button.PRIMARY_FIRE)} • Toggle"
+        else f"{buttonToString(Button.INTERACT)} • Toggle"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.BOOLEAN
-        else f"{buttonToString(Button.INTERACT)} Boost  |  {buttonToString(Button.RELOAD)} • Reset"
+        else f"Hold {buttonToString(Button.CROUCH)} • Boost (+{current_setting_data(localPlayer)[SettingProp.PARAMETERS][SettingTypeNumericProp.STEP] * BOOST_MULTIPLIER})  |  {buttonToString(Button.RELOAD)} • Reset"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.NUMERIC
-        else f"{buttonToString(Button.ULTIMATE)} Boost  |  {buttonToString(Button.INTERACT)} Reverse  |  {buttonToString(Button.RELOAD)} • Reset"
+        else f"Hold {buttonToString(Button.CROUCH)} • Boost (+{current_setting_data(localPlayer)[SettingProp.PARAMETERS][SettingTypeNumericProp.STEP] * BOOST_MULTIPLIER})  |  {buttonToString(Button.INTERACT)} • Reverse  |  {buttonToString(Button.RELOAD)} • Reset"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.NUMERIC_REVERSIBLE
-        else f"{buttonToString(Button.ULTIMATE)} Boost  |  {buttonToString(Button.INTERACT)} Random  |  {buttonToString(Button.RELOAD)} • Reset"
+        else f"{buttonToString(Button.INTERACT)} • Random  |  {buttonToString(Button.RELOAD)} • Reset"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.MULTIPLE_CHOICE_RANDOM
         else f"Hold {buttonToString(Button.INTERACT)} • Interact"
         if localPlayer.settings_hud[SettingsHUD.TYPE] == SettingType.INTERACT
@@ -300,7 +300,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.NEXT_OPTION],
-        updateEveryFrame(orb_vector(-1, -0.25)),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(), -0.25 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -309,9 +309,9 @@ rule "— Draw settings HUDs":
     )
     # Second next option
     createInWorldText(
-        localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
+        localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_NEXT_OPTION],
-        updateEveryFrame(orb_vector(-1, -0.4)),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(), -0.4 + menuSlideY())),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -354,6 +354,7 @@ rule "— Show / hide settings":
     @Condition isLookingAtOrb()
 
     eventPlayer.uiState = UIState.IN_ORB
+    eventPlayer.menu_anim = 1
     async(UpdateAbilities, AsyncBehavior.RESTART)
     UpdateSettingsHUDs()
 
@@ -430,15 +431,15 @@ rule "— Navigate categories":
     eventPlayer.cat_i = (
         eventPlayer.cat_i
         + eventPlayer.setting_adjustment
-        + len(settings_cat_data) + 1
-    ) % (
-        len(settings_cat_data) + 1
-    )
+        + len(settings_cat_data)
+    ) % len(settings_cat_data)
 
-    if eventPlayer.cat_i == SettingCat.QUICK:
-        eventPlayer.settings_i = 0
-    else:
-        eventPlayer.settings_i = settings_cat_data[eventPlayer.cat_i][SettingsCatProp.STARTING_INDEX]
+    eventPlayer.settings_i = 0
+
+    eventPlayer.menu_anim_dir = eventPlayer.setting_adjustment
+    eventPlayer.menu_anim_horizontal = true
+    eventPlayer.menu_anim = 0
+    chaseOverTime(eventPlayer.menu_anim, 1, 0.18, ChaseTimeReeval.NONE)
 
     UpdateSettingsHUDs()
     BaseRingExplosion()
@@ -452,24 +453,17 @@ rule "— Navigate settings / adjust setting":
 
     do:
         eventPlayer.setting_adjustment = -1 if eventPlayer.isHoldingButton(Button.PRIMARY_FIRE) else 1
+        eventPlayer.menu_anim_dir = eventPlayer.setting_adjustment
+        eventPlayer.menu_anim_horizontal = false
+        eventPlayer.menu_anim = 0
+        chaseOverTime(eventPlayer.menu_anim, 1, 0.18, ChaseTimeReeval.NONE)
 
         if eventPlayer.isInCatMode:
-            if eventPlayer.cat_i == SettingCat.QUICK:
-                eventPlayer.settings_i = (
-                    eventPlayer.settings_i
-                    + eventPlayer.setting_adjustment
-                    + len(quick_settings_data) + 1
-                ) % (
-                    len(quick_settings_data) + 1
-                )
-            else:
-                eventPlayer.settings_i = (
-                    eventPlayer.settings_i
-                    + eventPlayer.setting_adjustment
-                    + len(settings_data) + 1
-                ) % (
-                    len(settings_data) + 1
-                )
+            eventPlayer.settings_i = (
+                eventPlayer.settings_i
+                + eventPlayer.setting_adjustment
+                + category_length(eventPlayer)
+            ) % category_length(eventPlayer)
 
             UpdateSettingsHUDs()
             BuffExplosionSoundQuiet()
@@ -481,7 +475,7 @@ rule "— Navigate settings / adjust setting":
                 case SettingType.NUMERIC_REVERSIBLE:
                     eventPlayer.setting_adjustment *= (
                         settings_data[dynamic_settings_i(eventPlayer)][SettingProp.PARAMETERS][SettingTypeNumericProp.STEP]
-                        * (10 if eventPlayer.isHoldingButton(Button.CROUCH) else 1)
+                        * (BOOST_MULTIPLIER if eventPlayer.isHoldingButton(Button.CROUCH) else 1)
                     )
                     eventPlayer.settings[dynamic_settings_i(eventPlayer)] = (
                         max(
@@ -643,29 +637,19 @@ rule "— Reset setting":
 def UpdateSettingsHUDs():
     @Name "— Update settings HUD"
 
-    eventPlayer.settings_hud[SettingsHUD.ACCENT_COLOR] = [
-        cat[SettingsCatProp.COLOR] for cat in settings_cat_data
-        if (dynamic_settings_i(eventPlayer) >= cat[SettingsCatProp.STARTING_INDEX]
-        and dynamic_settings_i(eventPlayer) <= cat[SettingsCatProp.ENDING_INDEX])
-    ][0]
-    eventPlayer.settings_hud[SettingsHUD.CATEGORY_NAME] = (
-        settings_cat_data[SettingCat.QUICK]
-        if eventPlayer.cat_i == SettingCat.QUICK
-        else [
-            cat[SettingsCatProp.NAME] for cat in settings_cat_data
-            if (dynamic_settings_i(eventPlayer) >= cat[SettingsCatProp.STARTING_INDEX]
-            and dynamic_settings_i(eventPlayer) <= cat[SettingsCatProp.ENDING_INDEX])
-        ][0]
-    )
+    # cat_i is authoritative now (navigation is filtered within a category), so the
+    # category name + accent come straight from settings_cat_data — including Quick.
+    eventPlayer.settings_hud[SettingsHUD.ACCENT_COLOR] = settings_cat_data[eventPlayer.cat_i][SettingsCatProp.COLOR]
+    eventPlayer.settings_hud[SettingsHUD.CATEGORY_NAME] = settings_cat_data[eventPlayer.cat_i][SettingsCatProp.NAME]
 
-    eventPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_SETTING] = settings_data[dynamic_settings_data(eventPlayer)[(eventPlayer.settings_i - 2 + len(dynamic_settings_data(eventPlayer))) % len(dynamic_settings_data(eventPlayer))]][SettingProp.TITLE]
-    eventPlayer.settings_hud[SettingsHUD.PREVIOUS_SETTING] = settings_data[dynamic_settings_data(eventPlayer)[(eventPlayer.settings_i - 1 + len(dynamic_settings_data(eventPlayer))) % len(dynamic_settings_data(eventPlayer))]][SettingProp.TITLE]
+    eventPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_SETTING] = settings_data[category_setting_index(eventPlayer, (eventPlayer.settings_i - 2 + category_length(eventPlayer)) % category_length(eventPlayer))][SettingProp.TITLE]
+    eventPlayer.settings_hud[SettingsHUD.PREVIOUS_SETTING] = settings_data[category_setting_index(eventPlayer, (eventPlayer.settings_i - 1 + category_length(eventPlayer)) % category_length(eventPlayer))][SettingProp.TITLE]
     eventPlayer.settings_hud[SettingsHUD.CURRENT_SETTING] = current_setting_data(eventPlayer)[SettingProp.TITLE]
-    eventPlayer.settings_hud[SettingsHUD.NEXT_SETTING] = settings_data[dynamic_settings_data(eventPlayer)[(eventPlayer.settings_i + 1) % len(dynamic_settings_data(eventPlayer))]][SettingProp.TITLE]
-    eventPlayer.settings_hud[SettingsHUD.SECOND_NEXT_SETTING] = settings_data[dynamic_settings_data(eventPlayer)[(eventPlayer.settings_i + 2) % len(dynamic_settings_data(eventPlayer))]][SettingProp.TITLE]
-    
+    eventPlayer.settings_hud[SettingsHUD.NEXT_SETTING] = settings_data[category_setting_index(eventPlayer, (eventPlayer.settings_i + 1) % category_length(eventPlayer))][SettingProp.TITLE]
+    eventPlayer.settings_hud[SettingsHUD.SECOND_NEXT_SETTING] = settings_data[category_setting_index(eventPlayer, (eventPlayer.settings_i + 2) % category_length(eventPlayer))][SettingProp.TITLE]
+
     eventPlayer.settings_hud[SettingsHUD.CURRENT_SETTING_INDEX] = eventPlayer.settings_i + 1
-    eventPlayer.settings_hud[SettingsHUD.TOTAL_SETTINGS] = len(dynamic_settings_data(eventPlayer))
+    eventPlayer.settings_hud[SettingsHUD.TOTAL_SETTINGS] = category_length(eventPlayer)
 
     eventPlayer.settings_hud[SettingsHUD.TYPE] = current_setting_data(eventPlayer)[SettingProp.TYPE]
     switch eventPlayer.settings_hud[SettingsHUD.TYPE]:

@@ -14,20 +14,59 @@ macro face():
     eventPlayer.getFacingDirection()
 
 
+# Numeric "boost": holding crouch multiplies a numeric setting's step by this.
+# Used by the adjust handler AND the hotkey hint so they can't drift apart.
+macro BOOST_MULTIPLIER = 10
+
+
 # Constants
-macro dynamic_settings_i(player):
+# Number of settings in the player's current category (Quick = the curated list;
+# any other category = its contiguous [STARTING_INDEX .. ENDING_INDEX] range).
+macro category_length(player):
     (
-        quick_settings_data[player.settings_i]
+        len(quick_settings_data)
         if player.cat_i == SettingCat.QUICK
-        else player.settings_i
+        else settings_cat_data[player.cat_i][SettingsCatProp.ENDING_INDEX]
+        - settings_cat_data[player.cat_i][SettingsCatProp.STARTING_INDEX]
+        + 1
     )
 
 
-macro dynamic_settings_data(player):
+# Real Setting index for a position within the current category.
+macro category_setting_index(player, pos):
     (
-        quick_settings_data
+        quick_settings_data[pos]
         if player.cat_i == SettingCat.QUICK
-        else settings_data
+        else settings_cat_data[player.cat_i][SettingsCatProp.STARTING_INDEX] + pos
+    )
+
+
+# Real Setting index of the currently selected position (settings_i is category-relative).
+macro dynamic_settings_i(player):
+    category_setting_index(player, player.settings_i)
+
+
+# Carousel transition: menu_anim is chased linearly 0->1 on each navigation; the ease-out
+# is applied here in the formula (Workshop chase is linear). Quadratic ease-out.
+macro easeOut(t):
+    1 - (1 - (t)) * (1 - (t))
+
+# Carousel slide offset while a navigation is easing in. Direction is menu_anim_dir (-1/+1,
+# a clean copy of the press direction — NOT setting_adjustment, which gets boosted for numerics).
+# Settings-list / value scrolling slides vertically (Y); category switching slides horizontally
+# (X). menu_anim_horizontal selects the axis so only one is non-zero at a time.
+macro menuSlideX():
+    (
+        (1 - easeOut(localPlayer.menu_anim)) * 1.5 * localPlayer.menu_anim_dir
+        if localPlayer.menu_anim_horizontal
+        else 0
+    )
+
+macro menuSlideY():
+    (
+        -(1 - easeOut(localPlayer.menu_anim)) * 0.15 * localPlayer.menu_anim_dir
+        if not localPlayer.menu_anim_horizontal
+        else 0
     )
 
 

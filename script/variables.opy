@@ -69,6 +69,9 @@ playervar progress
 playervar base_progress
 playervar interaction_progress
 playervar afk_timer
+playervar menu_anim
+playervar menu_anim_dir
+playervar menu_anim_horizontal
 # riding
 playervar mount
 playervar rider
