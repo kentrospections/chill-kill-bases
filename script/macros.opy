@@ -54,18 +54,20 @@ macro easeOut(t):
 # Carousel slide offset while a navigation is easing in. Direction is menu_anim_dir (-1/+1,
 # a clean copy of the press direction — NOT setting_adjustment, which gets boosted for numerics).
 # Settings-list / value scrolling slides vertically (Y); category switching slides horizontally
-# (X). menu_anim_horizontal selects the axis so only one is non-zero at a time.
-macro menuSlideX():
+# (X) — same 0.15 magnitude. `forBrowse` gates the slide to the list actually being navigated:
+# the left (settings) list passes true, the right (options) list passes false, so navigating
+# one list never animates the other.
+macro menuSlideX(forBrowse):
     (
-        (1 - easeOut(localPlayer.menu_anim)) * 1.5 * localPlayer.menu_anim_dir
-        if localPlayer.menu_anim_horizontal
+        (1 - easeOut(localPlayer.menu_anim)) * 0.15 * localPlayer.menu_anim_dir
+        if localPlayer.menu_anim_horizontal and localPlayer.isInCatMode == (forBrowse)
         else 0
     )
 
-macro menuSlideY():
+macro menuSlideY(forBrowse):
     (
         -(1 - easeOut(localPlayer.menu_anim)) * 0.15 * localPlayer.menu_anim_dir
-        if not localPlayer.menu_anim_horizontal
+        if not localPlayer.menu_anim_horizontal and localPlayer.isInCatMode == (forBrowse)
         else 0
     )
 

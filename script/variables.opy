@@ -57,7 +57,6 @@ playervar settings = []
 playervar setting_adjustment
 playervar pending_settings = []
 playervar isInCatMode = true
-playervar isInQuickSettings = true
 playervar uiState
 # status
 playervar isInModStasis

@@ -113,7 +113,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_SETTING],
-        updateEveryFrame(orb_vector(1 + menuSlideX(), 0.3 + menuSlideY())),
+        updateEveryFrame(orb_vector(1 + menuSlideX(true), 0.3 + menuSlideY(true))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -124,7 +124,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.PREVIOUS_SETTING],
-        updateEveryFrame(orb_vector(1 + menuSlideX(), 0.15 + menuSlideY())),
+        updateEveryFrame(orb_vector(1 + menuSlideX(true), 0.15 + menuSlideY(true))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -135,7 +135,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
         localPlayer.settings_hud[SettingsHUD.CURRENT_SETTING],
-        updateEveryFrame(orb_vector(1 + menuSlideX(), 0 + menuSlideY())),
+        updateEveryFrame(orb_vector(1 + menuSlideX(true), 0 + menuSlideY(true))),
         2,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -146,7 +146,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.NEXT_SETTING],
-        updateEveryFrame(orb_vector(1 + menuSlideX(), -0.15 + menuSlideY())),
+        updateEveryFrame(orb_vector(1 + menuSlideX(true), -0.15 + menuSlideY(true))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -157,7 +157,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_NEXT_SETTING],
-        updateEveryFrame(orb_vector(1 + menuSlideX(), -0.3 + menuSlideY())),
+        updateEveryFrame(orb_vector(1 + menuSlideX(true), -0.3 + menuSlideY(true))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -170,12 +170,12 @@ rule "— Draw settings HUDs":
     # Navigation indicator
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
-        f"{'◀  ' if not localPlayer.isInCatMode else ''}{buttonToString(Button.MELEE)}{'  ▶' if localPlayer.isInCatMode else ''}",
+        f"{buttonToString(Button.MELEE)} • {'Adjust' if localPlayer.isInCatMode else 'Go back'}",
         updateEveryFrame(orb_vector(0, 0)),
-        2,
+        1,
         Clip.NONE,
-        WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
-        hsl(0, 0, 1, 100),
+        WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR,
+        rainbow(),
         SpecVisibility.NEVER
     )
 
@@ -231,7 +231,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_PREVIOUS_OPTION],
-        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0.3 + menuSlideY())),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(false), 0.3 + menuSlideY(false))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -242,7 +242,7 @@ rule "— Draw settings HUDs":
     createInWorldText(  
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.PREVIOUS_OPTION],
-        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0.15 + menuSlideY())),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(false), 0.15 + menuSlideY(false))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -253,7 +253,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB else null,
         localPlayer.settings_hud[SettingsHUD.CURRENT_OPTION],
-        updateEveryFrame(orb_vector(-1 + menuSlideX(), 0 + menuSlideY())),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(false), 0 + menuSlideY(false))),
         2,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_STRING_AND_COLOR,
@@ -261,7 +261,7 @@ rule "— Draw settings HUDs":
         if localPlayer.settings_hud[SettingsHUD.OPTION_COLOR] == ExtendedColor.RAINBOW
         else extended_color_data[localPlayer.settings_hud[SettingsHUD.OPTION_COLOR]]
         if localPlayer.settings_hud[SettingsHUD.CHILL_REQUIRED] and not localPlayer.settings[Setting.PLAYER_MODE]
-        else hsl(0, 0, 1, 100),
+        else Color.WHITE,
         SpecVisibility.NEVER
     )
     # Interaction hotkey
@@ -300,7 +300,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.NEXT_OPTION],
-        updateEveryFrame(orb_vector(-1 + menuSlideX(), -0.25 + menuSlideY())),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(false), -0.25 + menuSlideY(false))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
@@ -311,7 +311,7 @@ rule "— Draw settings HUDs":
     createInWorldText(
         localPlayer if localPlayer.uiState == UIState.IN_ORB and not localPlayer.isInCatMode else null,
         localPlayer.settings_hud[SettingsHUD.SECOND_NEXT_OPTION],
-        updateEveryFrame(orb_vector(-1 + menuSlideX(), -0.4 + menuSlideY())),
+        updateEveryFrame(orb_vector(-1 + menuSlideX(false), -0.4 + menuSlideY(false))),
         1.6,
         Clip.NONE,
         WorldTextReeval.VISIBILITY_POSITION_AND_STRING,
