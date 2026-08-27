@@ -166,7 +166,7 @@ rule "— Draw global HUD":
             )
             else "",
             "hold {} • switch hero\nhold {} • remove base\n".format(
-                buttonToString(Button.RELOAD), buttonToString(Button.INTERACT)
+                buttonToString(Button.ULTIMATE), buttonToString(Button.RELOAD)
             )
             if localPlayer.active_base_owner == localPlayer
             else "",
@@ -181,11 +181,10 @@ rule "— Draw global HUD":
                 buttonToString(Button.INTERACT), buttonToString(Button.MELEE)
             )
             if localPlayer.settings[Setting.THIRD_PERSON] == ThirdPersonCamera.REAR
-            or localPlayer.settings[Setting.THIRD_PERSON] == ThirdPersonCamera.FRONT
             and localPlayer.settings[Setting.THIRD_PERSON_OFFSET] != 0
             else "",
             "hold {} + {} • remove base\n".format(
-                buttonToString(Button.CROUCH), buttonToString(Button.INTERACT)
+                buttonToString(Button.CROUCH), buttonToString(Button.RELOAD)
             )
             if localPlayer.base_vector
             and localPlayer.active_base_owner != localPlayer

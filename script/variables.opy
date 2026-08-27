@@ -57,7 +57,6 @@ playervar settings = []
 playervar setting_adjustment
 playervar pending_settings = []
 playervar isInCatMode = true
-playervar isInQuickSettings = true
 playervar uiState
 # status
 playervar isInModStasis
@@ -69,6 +68,9 @@ playervar progress
 playervar base_progress
 playervar interaction_progress
 playervar afk_timer
+playervar menu_anim
+playervar menu_anim_dir
+playervar menu_anim_horizontal
 # riding
 playervar mount
 playervar rider
